@@ -12,7 +12,7 @@ const int ERR_ALLOK = 0;
 const int ERR_FILEOPEN = 1;
 const int ERR_FILEREAD = 2;
 const int ERR_FILEFIND = 3;
-const int ERR_PROCESSDATA = 5;
+const int ERR_PROCESSDATA = 4;
 
 // Error message array. This is primitive, std::unordered_map is better.
 const std::string ERR_MESSAGES[] =
