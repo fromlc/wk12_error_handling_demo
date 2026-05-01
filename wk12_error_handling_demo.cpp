@@ -11,7 +11,8 @@
 const int ERR_ALLOK = 0;
 const int ERR_FILEOPEN = 1;
 const int ERR_FILEREAD = 2;
-const int ERR_PROCESSDATA = 3;
+const int ERR_FILEFIND = 3;
+const int ERR_PROCESSDATA = 5;
 
 // Error message array. This is primitive, std::unordered_map is better.
 const std::string ERR_MESSAGES[] =
@@ -19,6 +20,7 @@ const std::string ERR_MESSAGES[] =
     "All OK"
     , "Can't open file "
     , "Can't read data from file "
+    , "Can't find data in file "
     , "Error processing data from file "
 };
 
@@ -28,6 +30,9 @@ const std::string ERR_MESSAGES[] =
 bool fileOpen() { return true; }
 bool fileRead() { return true; }
 bool processFileData() { return true; }
+
+// error handling system
+void handleError(int errIndex) { std::cout << ERR_MESSAGES[errIndex]; }
 
 //------------------------------------------------------------------------------
 // entry point
@@ -45,6 +50,6 @@ int main()
     else if (!processFileData())
         errIndex = ERR_PROCESSDATA;
 
-    std::cout << ERR_MESSAGES[errIndex];
+    handleError(errIndex);
     return errIndex;
 }
